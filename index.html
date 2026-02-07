@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wing — Flying Wing Simulator MVP</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">Wing</div>
+        <div class="tagline">Ultralight long‑range flying wing simulator + builder (MVP)</div>
+      </header>
+      <main class="layout">
+        <section class="panel">
+          <h2>Geometry</h2>
+          <div class="grid">
+            <label>Wingspan (m)
+              <input id="wingspan" type="number" step="0.1" value="6.0" />
+            </label>
+            <label>Root chord (m)
+              <input id="rootChord" type="number" step="0.05" value="1.2" />
+            </label>
+            <label>Tip chord (m)
+              <input id="tipChord" type="number" step="0.05" value="0.6" />
+            </label>
+            <label>Sweep (deg)
+              <input id="sweep" type="number" step="1" value="15" />
+            </label>
+          </div>
+
+          <h2>Mass + Energy</h2>
+          <div class="grid">
+            <label>Total mass (kg)
+              <input id="mass" type="number" step="0.5" value="85" />
+            </label>
+            <label>Battery energy (Wh)
+              <input id="batteryWh" type="number" step="50" value="3000" />
+            </label>
+          </div>
+
+          <h2>Propulsion + Solar</h2>
+          <div class="grid">
+            <label>Motor efficiency
+              <input id="motorEff" type="number" min="0" max="1" step="0.01" value="0.92" />
+            </label>
+            <label>Prop efficiency
+              <input id="propEff" type="number" min="0" max="1" step="0.01" value="0.75" />
+            </label>
+            <label>Solar coverage (0–1)
+              <input id="solarCoverage" type="number" min="0" max="1" step="0.05" value="0.6" />
+            </label>
+            <label>Solar efficiency
+              <input id="solarEff" type="number" min="0" max="1" step="0.01" value="0.23" />
+            </label>
+            <label>Irradiance (W/m²)
+              <input id="irradiance" type="number" step="10" value="900" />
+            </label>
+          </div>
+
+          <h2>Aero (Simple Airfoil)</h2>
+          <div class="grid">
+            <label>CD0
+              <input id="cd0" type="number" step="0.002" value="0.022" />
+            </label>
+            <label>k (induced factor)
+              <input id="k" type="number" step="0.01" value="0.06" />
+            </label>
+            <label>CL max
+              <input id="clMax" type="number" step="0.1" value="1.2" />
+            </label>
+            <label>Air density (kg/m³)
+              <input id="rho" type="number" step="0.01" value="1.225" />
+            </label>
+            <label>Cruise speed (m/s)
+              <input id="cruiseV" type="number" step="0.5" value="18" />
+            </label>
+          </div>
+
+          <h2>Results</h2>
+          <div class="results" id="results"></div>
+          <p class="note">
+            Notes: This MVP uses a quasi‑static model: <span class="mono">CD = CD0 + k·CL²</span>,
+            single‑point cruise, and solar on the top surface only (area = wing planform × coverage).
+            For ultralight optimization, watch wing loading, stall speed, and L/D.
+          </p>
+        </section>
+        <section class="view">
+          <div class="canvas-wrap" id="canvas"></div>
+          <div class="legend">
+            <div><span class="dot"></span>Wing planform (simple extrude)</div>
+            <div>Drag polar + energy balance drive range estimate</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
